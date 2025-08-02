@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Transaksi - Otomotif Jaya</title>
+    <link rel="stylesheet" href="transaksi.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   
+</head>
+<body>
+   <header>
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="Logo.png" alt="Logo All Star Otomotif - Gambar roda gigi dengan warna oranye dan hitam">
+                    <h1>All Star Otomotif</h1>
+                </a>
+            </div>
+            <div class="announcement">
+                 <marquee behavior="" direction="left" scrolldelay=10>
+               Lengkapi data diri Anda untuk melanjutkan transaksi atau reservasi.
+               </marquee>
+            </div>
+        </div>
+    </header>
+ 
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Produk/Jasa</a></li>
+                <li><a href="transaksi.html">Input Transaksi</a></li>
+                <li><a href="pesanan.html">Pesanan</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+   
+    <div id="transitionMessage">
+        <img class="mg" id="checkmark" src="checkmark.svg" alt="Ceklis">
+        <h2>Pesanan Anda berhasil dibuat!</h2>
+    </div>
+
+
+    <div class="container main-content">
+        <aside class="sidebar">
+            <h3>Informasi Tambahan</h3>
+            <p>Pastikan semua data terisi dengan benar sebelum mengirimkan formulir.</p>
+            <p><a href="index.html" >Kembali ke Produk</a></p>
+        </aside>
+
+        <div class="form-container">
+            <h2>Formulir Pembelian / Reservasi</h2>
+            <form id="transactionForm"> 
+                <h3>Data Diri Pelanggan</h3>
+                <label for="nama_lengkap">Nama Lengkap:</label>
+                <input type="text" id="nama_lengkap" name="nama_lengkap" required>
+
+                <label for="alamat">Alamat Lengkap:</label>
+                <textarea id="alamat" name="alamat" rows="4" required></textarea>
+
+                <label for="no_telepon">Nomor Telepon (WhatsApp Aktif):</label>
+                <input type="tel" id="no_telepon" name="no_telepon" pattern="[0-9]{10,15}" placeholder="Contoh: 081234567890" required>
+
+                <label for="email">Alamat Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <h3>Detail Pesanan / Reservasi</h3>
+                <label for="produk_jasa">Produk/Jasa yang Dipesan:</label>
+                <select id="produk_jasa" name="produk_jasa" required>
+                    <option value="">Pilih Produk/Jasa</option>
+                    <option value="Nissan GTR R34" data-price=" 1500000000">Nissan GTR R34 - Rp 1.500.000.000</option>
+                    <option value="Audi RS 6 AVANT" data-price="2500000000">Audi RS 6 AVANT - Rp 2.500.000.000</option>
+                    <option value="Toyota Avanza" data-price=  "350000000">Toyota Avanza - Rp 350.000.000</option>
+                    <option value="Honda CR-V" data-price=     "470000000">Honda CR-V - Rp 470.000.000</option>
+                    <option value="Motor Matic Honda Stylo" data-price="25000000">Motor Matic Honda Stylo - Rp 25.000.000</option>
+                    <option value="Motor Sport ZX 25R" data-price="45000000">Motor Sport ZX 25R - Rp 97.000.000</option>
+                    <option value="Yamaha Nmax" data-price="35000000">Yamaha Nmax - Rp 35.000.000</option>
+                    <option value="Suzuki GSX-R150" data-price="30000000">Suzuki GSX-R150 - Rp 30.000.000</option>
+                    <option value="Service Berkala" data-price="">Service Berkala</option>
+                    <option value="Ganti Oli" data-price="">Ganti Oli</option>
+                    <option value="Tune Up Mesin" data-price="">Tune Up Mesin</option>
+                </select>
+
+                <label for="jumlah" id="jumlahLabel" style="display: none;">Jumlah (jika produk fisik):</label>
+                <input type="number" id="jumlah" name="jumlah" min="1" value="1" required style="display: none;">
+
+                <label for="total_harga">Total Harga:</label>
+                <input type="text" id="total_harga" name="total_harga" readonly>
+                <p id="total_keterangan" style="display: none;">HARGA AKAN MUNCUL JIKA SUDAH MELAKUKAN RESERVASI SERVICE DI TEMPAT</p>
+
+                <label for="tanggal_reservasi" id="tanggalLabel" style="display: none;">Tanggal Reservasi (jika jasa):</label>
+                <input type="date" id="tanggal_reservasi" name="tanggal_reservasi" style="display: none;">
+
+                <label for="jam_reservasi" id="jamLabel" style="display: none;">Jam Reservasi (jika jasa):</label>
+                <input type="time" id="jam_reservasi" name="jam_reservasi" style="display: none;">
+
+                <label>Metode Pembayaran:</label>
+                <input type="radio" id="transfer_bank" name="metode_pembayaran" value="Transfer Bank" disabled>
+                <label for="transfer_bank">Transfer Bank</label><br>
+                <input type="radio" id="cod" name="metode_pembayaran" value="COD" checked>
+                <label for="cod">Bayar di Tempat (COD)</label><br>
+                <input type="radio" id="kartu_kredit" name="metode_pembayaran" value="Kartu Kredit" disabled>
+                <label for="kartu_kredit">Kartu Kredit </label>
+
+                <div class="warning" id="paymentWarning">PEMBAYARAN HANYA BISA BAYAR DI TEMPAT</div>
+
+                <label for="catatan_tambahan">Catatan Tambahan:</label>
+                <textarea id="catatan_tambahan" name="catatan_tambahan" rows="4"></textarea>
+
+                <input type="submit" value="Kirim Pesanan/Reservasi">
+                <input type="reset" value="Reset Formulir">
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 All Star Otomotif. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+   
+
+
+    <script>
+        const produkJasaSelect = document.getElementById('produk_jasa');
+        const jumlahInput = document.getElementById('jumlah');
+        const totalHargaInput = document.getElementById('total_harga');
+        const tanggalLabel = document.getElementById('tanggalLabel');
+        const tanggalInput = document.getElementById('tanggal_reservasi');
+        const jamLabel = document.getElementById('jamLabel');
+        const jamInput = document.getElementById('jam_reservasi');
+        const jumlahLabel = document.getElementById('jumlahLabel');
+        const totalKeterangan = document.getElementById('total_keterangan');
+        const transferBankRadio = document.getElementById('transfer_bank');
+        const kartuKreditRadio = document.getElementById('kartu_kredit');
+        const codRadio = document.getElementById('cod');
+        const paymentWarning = document.getElementById('paymentWarning');
+        const transitionMessage = document.getElementById('transitionMessage');
+        const checkmark = document.getElementById('checkmark');
+
+        function calculateTotal() {
+            const selectedOption = produkJasaSelect.options[produkJasaSelect.selectedIndex];
+            const price = selectedOption ? parseFloat(selectedOption.getAttribute('data-price')) : 0;
+            const quantity = parseInt(jumlahInput.value);
+            const total = price * quantity;
+            totalHargaInput.value = `Rp ${total.toLocaleString()}`;
+        }
+
+        function toggleReservationFields() {
+            const selectedOption = produkJasaSelect.options[produkJasaSelect.selectedIndex];
+            if (selectedOption && selectedOption.value === "Service Berkala") {
+                tanggalLabel.style.display = 'block';
+                tanggalInput.style.display = 'block';
+                jamLabel.style.display = 'block';
+                jamInput.style.display = 'block';
+                jumlahLabel.style.display = 'none';
+                jumlahInput.style.display = 'none';
+                totalKeterangan.style.display = 'block'; 
+                totalHargaInput.value = ''; 
+                transferBankRadio.disabled = true;
+                kartuKreditRadio.disabled = true;
+                codRadio.checked = true; 
+                paymentWarning.style.display = 'none'; 
+            } else if (selectedOption && selectedOption.value === "Ganti Oli") {
+                tanggalLabel.style.display = 'block';
+                tanggalInput.style.display = 'block';
+                jamLabel.style.display = 'block';
+                jamInput.style.display = 'block';
+                jumlahLabel.style.display = 'none';
+                jumlahInput.style.display = 'none';
+                totalKeterangan.style.display = 'block'; 
+                totalHargaInput.value = ''; 
+                transferBankRadio.disabled = true;
+                kartuKreditRadio.disabled = true;
+                codRadio.checked = true; 
+                paymentWarning.style.display = 'none'; 
+            } else if (selectedOption && selectedOption.value === "Tune Up Mesin") {
+                tanggalLabel.style.display = 'block';
+                tanggalInput.style.display = 'block';
+                jamLabel.style.display = 'block';
+                jamInput.style.display = 'block';
+                jumlahLabel.style.display = 'none';
+                jumlahInput.style.display = 'none';
+                totalKeterangan.style.display = 'block'; 
+                totalHargaInput.value = ''; 
+                transferBankRadio.disabled = true;
+                kartuKreditRadio.disabled = true;
+                codRadio.checked = true; 
+                paymentWarning.style.display = 'none'; 
+            } else {
+                tanggalLabel.style.display = 'none';
+                tanggalInput.style.display = 'none';
+                jamLabel.style.display = 'none';
+                jamInput.style.display = 'none';
+                jumlahLabel.style.display = 'block';
+                jumlahInput.style.display = 'block';
+                totalKeterangan.style.display = 'none'; 
+                calculateTotal(); 
+                transferBankRadio.disabled = false;
+                kartuKreditRadio.disabled = false;
+            }
+        }
+
+        function checkPaymentMethod() {
+            const selectedOption = produkJasaSelect.options[produkJasaSelect.selectedIndex];
+            if (selectedOption && selectedOption.value === "Service Berkala") {
+                if (transferBankRadio.checked || kartuKreditRadio.checked) {
+                    paymentWarning.style.display = 'block'; 
+                    codRadio.checked = true; 
+                    transferBankRadio.checked = false;
+                    kartuKreditRadio.checked = false; 
+                } else {
+                    paymentWarning.style.display = 'none'; 
+                }
+            } 
+        
+            else if (selectedOption && selectedOption.value === "Ganti Oli") {
+                if (transferBankRadio.checked || kartuKreditRadio.checked) {
+                    paymentWarning.style.display = 'block'; 
+                    codRadio.checked = true; 
+                    transferBankRadio.checked = false;
+                    kartuKreditRadio.checked = false; 
+                } else {
+                    paymentWarning.style.display = 'none'; 
+                }
+            } 
+             else if (selectedOption && selectedOption.value === "Tune Up Mesin") {
+                if (transferBankRadio.checked || kartuKreditRadio.checked) {
+                    paymentWarning.style.display = 'block'; 
+                    codRadio.checked = true; 
+                    transferBankRadio.checked = false; 
+                    kartuKreditRadio.checked = false; 
+                } else {
+                    paymentWarning.style.display = 'none'; 
+                }
+            } else {
+                paymentWarning.style.display = 'none'; 
+            }
+        }
+
+        produkJasaSelect.addEventListener('change', () => {
+            calculateTotal();
+            toggleReservationFields();
+        });
+        jumlahInput.addEventListener('input', calculateTotal);
+        transferBankRadio.addEventListener('change', checkPaymentMethod);
+        kartuKreditRadio.addEventListener('change', checkPaymentMethod);
+        codRadio.addEventListener('change', checkPaymentMethod);
+
+      
+        document.getElementById('transactionForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            
+            checkmark.style.display = 'block';
+            transitionMessage.style.display = 'block';
+            transitionMessage.style.opacity = 1;
+
+           
+            const formData = {
+                nama: document.getElementById('nama_lengkap').value,
+                alamat: document.getElementById('alamat').value,
+                noTelepon: document.getElementById('no_telepon').value,
+                email: document.getElementById('email').value,
+                produkJasa: document.getElementById('produk_jasa').value,
+                jumlah: document.getElementById('jumlah').value,
+                totalHarga: totalHargaInput.value,
+                tanggalReservasi: document.getElementById('tanggal_reservasi').value,
+                jamReservasi: document.getElementById('jam_reservasi').value,
+                metodePembayaran: document.querySelector('input[name="metode_pembayaran"]:checked').value,
+                catatan: document.getElementById('catatan_tambahan').value
+            };
+
+          
+            setTimeout(() => {
+                const queryString = new URLSearchParams(formData).toString();
+                window.location.href = `pesanan.html?${queryString}`;
+            }, 2000);
+        });
+
+    </script>
+</body>
+</html>

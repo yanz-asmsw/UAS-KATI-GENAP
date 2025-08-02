@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan - All Star Otomotif</title>
+    <link rel="stylesheet" href="pesanan.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+     <header>
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="Logo.png" alt="Logo All Star Otomotif - Gambar roda gigi dengan warna oranye dan hitam">
+                    <h1>All Star Otomotif</h1>
+                </a>
+            </div>
+            <div class="announcement">
+                <marquee behavior="" direction="left" scrolldelay=10>
+               Kamu telah berbelanja di All Star Otomotif 
+               </marquee>
+            </div>
+        </div>
+    </header>
+ 
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Produk/Jasa</a></li>
+                <li><a href="transaksi.html">Input Transaksi</a></li>
+                <li><a href="pesanan.html">Pesanan</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+            </ul>
+        </div>
+    </nav>
+
+     <div class="container">
+        <div class="order-details">
+            <h2>Detail Pesanan</h2>
+            <p><strong>Nama Lengkap:</strong> <span id="nama"></span></p>
+            <p><strong>Alamat Lengkap:</strong> <span id="alamat"></span></p>
+            <p><strong>Nomor Telepon:</strong> <span id="no_telepon"></span></p>
+            <p><strong>Alamat Email:</strong> <span id="email"></span></p>
+            <p><strong>Produk/Jasa yang Dipesan:</strong> <span id="produk_jasa"></span></p>
+            <p><strong>Jumlah:</strong> <span id="jumlah"></span></p>
+            <p><strong>Total Harga:</strong> <span id="total_harga"></span></p>
+            <p><strong>Tanggal Reservasi:</strong> <span id="tanggal_reservasi"></span></p>
+            <p><strong>Jam Reservasi:</strong> <span id="jam_reservasi"></span></p>
+            <p><strong>Metode Pembayaran:</strong> <span id="metode_pembayaran"></span></p>
+            <p><strong>Catatan Tambahan:</strong> <span id="catatan"></span></p>
+        </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 All Star Otomotif. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+       <script>
+        
+       
+function getQueryParams() {
+    const params = {};
+    const queryString = window.location.search.substring(1);
+    const regex = /([^&=]+)=([^&]*)/g;
+    let m;
+    while (m = regex.exec(queryString)) {
+        params[decodeURIComponent(m[1])] = decodeURIComponent(m[2]);
+    }
+    return params;
+}
+const orderDetails = getQueryParams();
+console.log(orderDetails); 
+document.getElementById('nama').innerText = orderDetails.nama.replace(/\+/g, ' ');
+document.getElementById('alamat').innerText = orderDetails.alamat.replace(/\+/g, ' ');
+document.getElementById('no_telepon').innerText = orderDetails.noTelepon.replace(/\+/g, ' ');
+document.getElementById('email').innerText = orderDetails.email.replace(/\+/g, ' ');
+document.getElementById('produk_jasa').innerText = orderDetails.produkJasa.replace(/\+/g, ' ');
+document.getElementById('jumlah').innerText = orderDetails.jumlah || '1'; 
+document.getElementById('total_harga').innerText = orderDetails.totalHarga.replace(/\+/g, ' ');
+document.getElementById('tanggal_reservasi').innerText = orderDetails.tanggalReservasi.replace(/\+/g, ' ') || 'Tidak ada';
+document.getElementById('jam_reservasi').innerText = orderDetails.jamReservasi.replace(/\+/g, ' ') || 'Tidak ada';
+document.getElementById('metode_pembayaran').innerText = orderDetails.metodePembayaran.replace(/\+/g, ' ');
+document.getElementById('catatan').innerText = orderDetails.catatan.replace(/\+/g, ' ') || 'Tidak ada';
+   </script>
+
+    
+</body>
+</html>
